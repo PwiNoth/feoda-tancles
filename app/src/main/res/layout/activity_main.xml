@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/viewFinder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:implementationMode="compatible"
+        app:scaleType="fitCenter" />
+
+    <com.feoda.tancles.FeodaPreviewOverlay
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Voile noir qui clignote à la prise de vue -->
+    <View
+        android:id="@+id/flashOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="#000000" />
+
+    <!-- Titre permanent en haut à droite -->
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="10mm"
+        android:layout_marginEnd="3mm"
+        android:text="FEODA TANCLES&#10;LES DÉTITRÉ·E·S"
+        android:textColor="#FFFFFF"
+        android:textSize="12pt"
+        android:fontFamily="@font/compagnon_medium"
+        android:gravity="end"
+        android:lineSpacingMultiplier="1.1" />
+
+    <!-- Bouton d'obturation -->
+    <View
+        android:id="@+id/shutterButton"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="15mm"
+        android:background="@drawable/shutter_button"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Prendre la photo" />
+
+</FrameLayout>
