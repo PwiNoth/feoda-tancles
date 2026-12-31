@@ -1,5 +1,13 @@
-Feoda Tancles est une application de photographie qui simule un appareil argentique en noir et blanc.
+L'application simule le Pentacon Taxona, un appareil photo argentique au format carré.
 
-Les photos sont prises en noir et blanc, cadrées en carré (1:1), avec un grain qui peut être animé. Vous pouvez régler le contraste, ajouter un effet de flash, utiliser un écran noir entre les prises de vue et inscrire un texte en surimpression.
+Il s'agit de l'appareil photo de Feoda Tancles, artiste membre du collectif fictionnel LES DÉTITRÉ·E·S. Lorsque l'utilisateur·ice se sert de l'application, il ou elle devient Feoda Tancles.
 
-L'application propose également un mode portrait, une focale équivalente 35 mm et un enregistrement rapide des images. Les photos sont préparées pour un tirage de 20 x 20 cm à 300 dpi.
+Caractéristiques :
+
+* format carré (1:1), pellicules uniquement en noir et blanc ;
+* optique à focale fixe, équivalente à 35 mm ;
+* grain, contraste et écran noir ;
+* texte en surimpression ;
+* enregistrement rapide, avec des images préparées pour un tirage de 20 x 20 cm à 300 dpi.
+
+Envoi des images : les images peuvent être envoyées à feoda@pm.me. Les images sélectionnées par l'artiste rejoindront ses albums et, peut-être un jour, une exposition.
