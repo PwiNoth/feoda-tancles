@@ -16,11 +16,14 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(findProperty("FEODA_STORE_FILE") as String)
-            storePassword = findProperty("FEODA_STORE_PASSWORD") as String
-            keyAlias = findProperty("FEODA_KEY_ALIAS") as String
-            keyPassword = findProperty("FEODA_KEY_PASSWORD") as String
-            storeType = "PKCS12"
+            val storePath = findProperty("FEODA_STORE_FILE") as String?
+            if (storePath != null) {
+                storeFile = file(storePath)
+                storePassword = findProperty("FEODA_STORE_PASSWORD") as String
+                keyAlias = findProperty("FEODA_KEY_ALIAS") as String
+                keyPassword = findProperty("FEODA_KEY_PASSWORD") as String
+                storeType = "PKCS12"
+            }
         }
     }
 
@@ -28,7 +31,9 @@ android {
         release {
             isMinifyEnabled = false
             isDebuggable = false
-            signingConfig = signingConfigs.getByName("release")
+            if (findProperty("FEODA_STORE_FILE") != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
             )
