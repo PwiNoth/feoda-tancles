@@ -1,0 +1,5 @@
+Feoda Tancles est une application de photographie qui simule un appareil argentique en noir et blanc.
+
+Les photos sont prises en noir et blanc, cadrées en carré (1:1), avec un grain qui peut être animé. Vous pouvez régler le contraste, ajouter un effet de flash, utiliser un écran noir entre les prises de vue et inscrire un texte en surimpression.
+
+L'application propose également un mode portrait, une focale équivalente 35 mm et un enregistrement rapide des images. Les photos sont préparées pour un tirage de 20 x 20 cm à 300 dpi.
