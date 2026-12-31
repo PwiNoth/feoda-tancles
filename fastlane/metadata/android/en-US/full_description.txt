@@ -1,0 +1,12 @@
+Simulates the Pentacon Taxona, a fictional square-format film camera.
+
+Features:
+- Square format (1:1)
+- Black and white
+- Fixed 35 mm focal length
+- Grain and contrast
+- Black viewfinder screen
+- Overlay text
+- Fast save at 20 x 20 cm, 300 dpi
+
+Contact: feoda@pm.me
