@@ -8,6 +8,7 @@ import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.hardware.camera2.CameraCharacteristics
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
@@ -34,6 +35,7 @@ import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import com.feoda.tancles.databinding.ActivityMainBinding
+import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.concurrent.ExecutorService
@@ -192,11 +194,18 @@ class MainActivity : AppCompatActivity() {
             processingExecutor,
             object : ImageCapture.OnImageCapturedCallback() {
                 override fun onCaptureSuccess(image: ImageProxy) {
-                    val rawBitmap = image.toBitmap()
-                    val rotation = image.imageInfo.rotationDegrees
-                    image.close()
+                    val processed = try {
+                        val rawBitmap = image.toBitmap()
+                        val rotation = image.imageInfo.rotationDegrees
+                        FeodaProcessor.process(rawBitmap, rotation)
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Échec du traitement de l'image", e)
+                        showToast("Échec du traitement de la photo")
+                        return
+                    } finally {
+                        image.close()
+                    }
 
-                    val processed = FeodaProcessor.process(rawBitmap, rotation)
                     saveBitmap(processed)
                 }
 
@@ -220,16 +229,36 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        val uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
-        if (uri == null) {
-            showToast("Échec de l'enregistrement")
-            return
-        }
+        var uri: Uri? = null
+        try {
+            uri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+            if (uri == null) {
+                showToast("Échec de l'enregistrement")
+                return
+            }
 
-        contentResolver.openOutputStream(uri)?.use { out ->
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)
+            val written = contentResolver.openOutputStream(uri)?.use { out ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out)
+            } ?: false
+
+            if (!written) {
+                throw IOException("Écriture JPEG impossible")
+            }
+            showToast("Photo enregistrée")
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Permission refusée pour l'enregistrement", e)
+            deletePendingEntry(uri)
+            showToast("Permission de stockage refusée")
+        } catch (e: IOException) {
+            Log.e(TAG, "Échec de l'écriture de la photo", e)
+            deletePendingEntry(uri)
+            showToast("Échec de l'enregistrement")
         }
-        showToast("Photo enregistrée")
+    }
+
+    private fun deletePendingEntry(uri: Uri?) {
+        if (uri == null) return
+        runCatching { contentResolver.delete(uri, null, null) }
     }
 
     private fun showToast(message: String) {
